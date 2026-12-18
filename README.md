@@ -21,7 +21,7 @@ The former preview URL, https://koffeekinggamer.github.io/millerbilt/, will redi
 
 Schedule buttons on the visit cards open that showroom’s booking page in a new tab. Landrum uses Michael Holladay’s Google Calendar link. Charleston uses Lauren Manzin’s Google Calendar link. This page does not collect its own form submissions.
 
-The only place to set those links is the `BOOKING_URLS` object at the top of `js/main.js`:
+On the homepage, the only place to set those links is the `BOOKING_URLS` object at the top of `js/main.js`. Location pages are generated from `scripts/site_data.py`, which repeats the same two URLs so the static HTML still works if JavaScript does not run. Keep those values in sync:
 
 - `LANDRUM_BOOKING_URL`: Michael Holladay's appointment schedule (michael@millerbilt.com): `https://calendar.app.google/vaJ4ZSxPxy5kznrv8`
 - `CHARLESTON_BOOKING_URL`: Lauren Manzin's appointment schedule (lauren@millerbilt.com): `https://calendar.app.google/rnWxmnkiUnAPbouN6`
