@@ -2,7 +2,14 @@
 
 Static marketing site for MillerBilt Cabinetry. Custom Amish-made cabinets, with showrooms in Landrum and Charleston, South Carolina.
 
-The site is a single page at the repository root: `index.html`, with `css/`, `js/`, `images/`, and `fonts/`. Fraunces and Outfit are self-hosted in `fonts/` (copies of the Google Fonts files, SIL Open Font License); the `@font-face` rules are inline in the `<head>` of `index.html`.
+The homepage is `index.html` at the repository root, with `css/`, `js/`, `images/`, and `fonts/`. Location and service-area pages live in directories such as `landrum-sc/` and `areas-we-serve/`, each with an `index.html` so GitHub Pages can serve clean URLs. Fraunces and Outfit are self-hosted in `fonts/` (copies of the Google Fonts files, SIL Open Font License); the `@font-face` rules are inline in each page `<head>`.
+
+Regenerate the location pages with:
+
+```bash
+python3 scripts/build_pages.py
+python3 -m unittest tests.test_site
+```
 
 ## GitHub Pages
 
@@ -16,8 +23,8 @@ Schedule buttons on the visit cards open that showroom’s booking page in a new
 
 The only place to set those links is the `BOOKING_URLS` object at the top of `js/main.js`:
 
-- `LANDRUM_BOOKING_URL` — Michael Holladay’s appointment schedule (michael@millerbilt.com): `https://calendar.app.google/vaJ4ZSxPxy5kznrv8`
-- `CHARLESTON_BOOKING_URL` — Lauren Manzin’s appointment schedule (lauren@millerbilt.com): `https://calendar.app.google/rnWxmnkiUnAPbouN6`
+- `LANDRUM_BOOKING_URL`: Michael Holladay's appointment schedule (michael@millerbilt.com): `https://calendar.app.google/vaJ4ZSxPxy5kznrv8`
+- `CHARLESTON_BOOKING_URL`: Lauren Manzin's appointment schedule (lauren@millerbilt.com): `https://calendar.app.google/rnWxmnkiUnAPbouN6`
 
 A `calendar.google.com` schedules link is embedded. A `calendar.app.google` link opens in a new tab. Until a value is a real booking link, the page asks the visitor to call that showroom.
 

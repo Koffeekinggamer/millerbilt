@@ -48,6 +48,29 @@ Schedule buttons on the visit cards open that showroom’s booking page in a new
 - Smith project photographs are credited to Brittanya Tammearu Interiors.
 - The public site is https://millerbilt.com/
 
+
+
+## Location pages
+
+Locations hub: https://millerbilt.com/areas-we-serve/
+Landrum showroom: https://millerbilt.com/landrum-sc/
+Charleston showroom: https://millerbilt.com/charleston-sc/
+
+Upstate SC and Western NC, from Landrum:
+- Greenville, SC: https://millerbilt.com/greenville-sc/
+- Spartanburg, SC: https://millerbilt.com/spartanburg-sc/
+- Asheville, NC: https://millerbilt.com/asheville-nc/
+- Hendersonville, NC: https://millerbilt.com/hendersonville-nc/
+- Tryon, NC: https://millerbilt.com/tryon-nc/
+- Lake Lure and The Cliffs: https://millerbilt.com/lake-lure-nc/
+
+Charleston and the Lowcountry, from Charleston:
+- Mount Pleasant, SC: https://millerbilt.com/mount-pleasant-sc/
+- Kiawah Island, SC: https://millerbilt.com/kiawah-island-sc/
+- Daniel Island, SC: https://millerbilt.com/daniel-island-sc/
+- Sullivan's Island and Isle of Palms: https://millerbilt.com/sullivans-island-sc/
+- Summerville, SC: https://millerbilt.com/summerville-sc/
+
 ## More detail
 
 A longer plain-language fact sheet is at https://millerbilt.com/llms-full.txt

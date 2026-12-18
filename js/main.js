@@ -1,5 +1,5 @@
 /*
- * BOOKING URLS — the only place to set appointment schedules.
+ * BOOKING URLS: the only place to set appointment schedules.
  *
  * Replace LANDRUM_BOOKING_URL or CHARLESTON_BOOKING_URL with that
  * showroom's booking link:
@@ -151,6 +151,7 @@
   }
 
   markReveal(".project-head");
+  markReveal(".section-head");
   markReveal(".note-body");
   markReveal(".footer-grid");
   markReveal(".footer-base");

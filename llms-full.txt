@@ -146,6 +146,29 @@ This showroom is the MillerBilt cabinetry team’s space within Charleston Amish
 
 Schedule buttons on the visit cards open that showroom’s booking page in a new tab. Landrum opens Michael Holladay’s booking page: https://calendar.app.google/vaJ4ZSxPxy5kznrv8 . Charleston opens Lauren Manzin’s booking page: https://calendar.app.google/rnWxmnkiUnAPbouN6 . The cards are at https://millerbilt.com/#book . This page does not collect its own appointment form. No cabinetry email is published.
 
+
+
+## Location pages
+
+Locations hub: https://millerbilt.com/areas-we-serve/
+Landrum showroom: https://millerbilt.com/landrum-sc/
+Charleston showroom: https://millerbilt.com/charleston-sc/
+
+Upstate SC and Western NC, from Landrum:
+- Greenville, SC: https://millerbilt.com/greenville-sc/
+- Spartanburg, SC: https://millerbilt.com/spartanburg-sc/
+- Asheville, NC: https://millerbilt.com/asheville-nc/
+- Hendersonville, NC: https://millerbilt.com/hendersonville-nc/
+- Tryon, NC: https://millerbilt.com/tryon-nc/
+- Lake Lure and The Cliffs: https://millerbilt.com/lake-lure-nc/
+
+Charleston and the Lowcountry, from Charleston:
+- Mount Pleasant, SC: https://millerbilt.com/mount-pleasant-sc/
+- Kiawah Island, SC: https://millerbilt.com/kiawah-island-sc/
+- Daniel Island, SC: https://millerbilt.com/daniel-island-sc/
+- Sullivan's Island and Isle of Palms: https://millerbilt.com/sullivans-island-sc/
+- Summerville, SC: https://millerbilt.com/summerville-sc/
+
 ## What not to claim
 
 - No furniture-store services, shipping promises, or upholstery.
