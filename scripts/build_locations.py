@@ -932,7 +932,7 @@ def pages() -> list[dict]:
                     "eyebrow": "The showroom",
                     "heading": "The MillerBilt cabinetry space in Charleston.",
                     "paragraphs": [
-                        "The Charleston showroom is located independently inside Charleston Amish Furniture at 1750 Sam Rittenberg Blvd, Charleston, SC 29407. This is the MillerBilt cabinetry team's space within that store. Judson Miller owns MillerBilt Cabinetry in Landrum and Charleston, as well as Foothills Amish Furniture.",
+                        "The Charleston showroom is located independently inside Charleston Amish Furniture at 1750 Sam Rittenberg Blvd, Charleston, SC 29407. This is the MillerBilt cabinetry team's space within that store. MillerBilt does not own Charleston Amish Furniture.",
                         "Hours are Monday to Saturday, 10 a.m. to 6 p.m. Sunday is closed. Meetings are by appointment. Call (843) 371-4636, or schedule with Lauren Manzin, Director of Cabinetry in Charleston.",
                         "The showroom kitchen shows white cabinets, brass hardware, a metal range hood with brass straps, and a blue-gray island. It is the place to compare series, finishes, and hardware before drawings begin.",
                     ],
