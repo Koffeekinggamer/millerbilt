@@ -23,6 +23,8 @@ A `calendar.google.com` schedules link is embedded. A `calendar.app.google` link
 
 Also at the root: `robots.txt` (allows search and AI crawlers and points at the sitemap), `sitemap.xml`, `llms.txt`, and `llms-full.txt`. Canonical, Open Graph, JSON-LD, and sitemap URLs use https://millerbilt.com/.
 
+Location and service-area pages live in directories with `index.html` so GitHub Pages can serve clean URLs such as `/landrum-sc/` and `/areas-we-serve/`. Rebuild those pages with `python3 scripts/build_locations.py`. Check links, images, dashes, JSON-LD, and sitemap coverage with `python3 -m unittest tests.test_site`.
+
 ## Local preview
 
 From the repository root:
