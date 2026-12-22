@@ -1746,3 +1746,191 @@ picture {
     grid-template-columns: 1fr;
   }
 }
+
+.holiday-bar {
+  display: none;
+}
+
+html.holiday-season .holiday-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 2.2rem;
+  padding: 0.38rem var(--gutter);
+  background: #24352c;
+  color: #f3eee4;
+  border-bottom: 1px solid rgba(196, 164, 106, 0.42);
+}
+
+html.holiday-season .holiday-bar .holiday-sprig,
+html.holiday-season .holiday-bar .holiday-star {
+  color: #d4bc8a;
+}
+
+html.holiday-season .holiday-bar p {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+html.holiday-season .holiday-sprig,
+html.holiday-season .holiday-star,
+html.holiday-season .holiday-botanical {
+  display: block;
+  flex: 0 0 auto;
+}
+
+html.holiday-season .holiday-star {
+  opacity: 0.92;
+}
+
+html.holiday-season .hero {
+  position: relative;
+}
+
+html.holiday-season .holiday-hero-layer,
+html.holiday-season .holiday-snowfall,
+html.holiday-season .holiday-footer-mark {
+  pointer-events: none;
+}
+
+html.holiday-season .holiday-hero-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+html.holiday-season .hero-copy,
+html.holiday-season .hero-figure {
+  position: relative;
+  z-index: 1;
+}
+
+html.holiday-season .holiday-hero-accent {
+  position: absolute;
+  color: #2f4a3a;
+  opacity: 0.42;
+}
+
+html.holiday-season .holiday-hero-accent-start {
+  left: -0.4rem;
+  bottom: 1.4rem;
+}
+
+html.holiday-season .holiday-hero-accent-end {
+  right: -0.2rem;
+  top: 1.1rem;
+  transform: scaleX(-1);
+}
+
+html.holiday-season .holiday-snowfall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+html.holiday-season .holiday-flake {
+  position: absolute;
+  top: -8%;
+  left: var(--x, 10%);
+  width: var(--size, 3px);
+  height: var(--size, 3px);
+  border-radius: 50%;
+  background: rgba(255, 252, 246, 0.72);
+  box-shadow: 0 0 7px rgba(196, 164, 106, 0.28);
+  animation: holiday-drift var(--dur, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+html.holiday-season .site-footer {
+  position: relative;
+}
+
+html.holiday-season .site-footer > .holiday-footer-mark,
+html.holiday-season.motion:not(.reduce-motion) .site-footer > .holiday-footer-mark {
+  position: absolute;
+  right: var(--gutter);
+  left: auto;
+  bottom: 1.15rem;
+  width: auto;
+  color: #d4bc8a;
+  opacity: 0.38;
+  z-index: 0;
+}
+
+html.holiday-season .site-footer > :not(.holiday-footer-mark):not(.drift) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes holiday-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift, 10px), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 759px) {
+  html.holiday-season .holiday-bar {
+    gap: 0.45rem;
+    min-height: 2rem;
+    padding-block: 0.32rem;
+  }
+
+  html.holiday-season .holiday-bar p {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  html.holiday-season .holiday-sprig {
+    width: 48px;
+    height: 20px;
+  }
+
+  html.holiday-season .holiday-hero-accent {
+    opacity: 0.28;
+  }
+
+  html.holiday-season .holiday-botanical {
+    width: 84px;
+    height: 112px;
+  }
+
+  html.holiday-season .site-footer > .holiday-footer-mark,
+  html.holiday-season.motion:not(.reduce-motion) .site-footer > .holiday-footer-mark {
+    right: 0.6rem;
+    bottom: 0.7rem;
+  }
+
+  html.holiday-season .site-footer > .holiday-footer-mark .holiday-botanical {
+    width: 64px;
+    height: 108px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.holiday-season .holiday-snowfall,
+  html.holiday-season .holiday-flake {
+    display: none;
+    animation: none;
+  }
+}
+
+html.reduce-motion.holiday-season .holiday-snowfall,
+html.reduce-motion.holiday-season .holiday-flake {
+  display: none;
+  animation: none;
+}
