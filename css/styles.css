@@ -963,6 +963,19 @@ p {
   margin-top: 0.35rem;
 }
 
+.holiday-hours-notice {
+  margin: 0.15rem 0 0;
+  max-width: 28rem;
+  color: #e4d3c3;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.site-footer .holiday-hours-notice {
+  margin-top: 0.35rem;
+  color: #d9d0c4;
+}
+
 .phone {
   align-self: flex-start;
   margin-top: 0.4rem;

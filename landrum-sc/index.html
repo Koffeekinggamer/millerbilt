@@ -32,8 +32,9 @@
     @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(../fonts/outfit-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
     @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(../fonts/outfit-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   </style>
-  <link rel="stylesheet" href="../css/styles.css?v=20261222-5">
-  <script src="../js/holiday.js?v=20261222-5"></script>
+  <link rel="stylesheet" href="../css/styles.css?v=20261222-6">
+  <script src="../js/holiday.js?v=20261222-6"></script>
+  <script src="../js/store-hours.js?v=20261222-6"></script>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
 {
@@ -267,7 +268,7 @@
               106 E. Rutherford St<br>
               Landrum, SC 29356
             </address>
-            <p class="hours">Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed. Meetings by appointment.</p>
+            <p class="hours" data-showroom-hours="landrum">Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed. Meetings by appointment.</p>
             <a class="phone" href="tel:+18644571164">(864) 457-1164</a>
             <a class="directions" href="https://www.google.com/maps/search/?api=1&amp;query=106+E.+Rutherford+St,+Landrum,+SC+29356" target="_blank" rel="noopener noreferrer">Directions<span class="sr-only"> to the Landrum showroom (opens in a new tab)</span></a>
             <a class="btn" href="https://calendar.app.google/vaJ4ZSxPxy5kznrv8" data-book="landrum" target="_blank" rel="noopener noreferrer">Schedule with Michael</a>
@@ -279,7 +280,7 @@
               1750 Sam Rittenberg Blvd<br>
               Charleston, SC 29407
             </address>
-            <p class="hours">Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed. Meetings by appointment.</p>
+            <p class="hours" data-showroom-hours="charleston">Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed. Meetings by appointment.</p>
             <a class="phone" href="tel:+18433714636">(843) 371-4636</a>
             <a class="btn" href="/charleston-sc/">Visit the Charleston page</a>
           </article>
@@ -305,7 +306,7 @@
           106 E. Rutherford St<br>
           Landrum, SC 29356
         </address>
-        <p>Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed</p>
+        <p class="hours" data-showroom-hours="landrum">Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed</p>
         <p><a href="tel:+18644571164">(864) 457-1164</a></p>
         <p><a href="https://calendar.app.google/vaJ4ZSxPxy5kznrv8" data-book="landrum" target="_blank" rel="noopener noreferrer">Schedule in Landrum</a></p>
       </div>
@@ -316,7 +317,7 @@
           1750 Sam Rittenberg Blvd<br>
           Charleston, SC 29407
         </address>
-        <p>Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed</p>
+        <p class="hours" data-showroom-hours="charleston">Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed</p>
         <p><a href="tel:+18433714636">(843) 371-4636</a></p>
         <p><a href="https://calendar.app.google/rnWxmnkiUnAPbouN6" data-book="charleston" target="_blank" rel="noopener noreferrer">Schedule in Charleston</a></p>
       </div>
@@ -335,6 +336,6 @@
       <figcaption hidden></figcaption>
     </figure>
   </dialog>
-  <script src="../js/main.js?v=20261222-5"></script>
+  <script src="../js/main.js?v=20261222-6"></script>
 </body>
 </html>

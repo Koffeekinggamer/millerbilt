@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://millerbilt.com"
-CACHE = "20261222-5"
+CACHE = "20261222-6"
 
 LANDRUM = {
     "key": "landrum",
@@ -332,7 +332,7 @@ def footer(prefix: str) -> str:
           106 E. Rutherford St<br>
           Landrum, SC 29356
         </address>
-        <p>Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed</p>
+        <p class="hours" data-showroom-hours="landrum">Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed</p>
         <p><a href="tel:+18644571164">(864) 457-1164</a></p>
         <p><a href="{LANDRUM["booking"]}" data-book="landrum" target="_blank" rel="noopener noreferrer">Schedule in Landrum</a></p>
       </div>
@@ -343,7 +343,7 @@ def footer(prefix: str) -> str:
           1750 Sam Rittenberg Blvd<br>
           Charleston, SC 29407
         </address>
-        <p>Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed</p>
+        <p class="hours" data-showroom-hours="charleston">Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed</p>
         <p><a href="tel:+18433714636">(843) 371-4636</a></p>
         <p><a href="{CHARLESTON["booking"]}" data-book="charleston" target="_blank" rel="noopener noreferrer">Schedule in Charleston</a></p>
       </div>
@@ -406,7 +406,7 @@ def visit_html(showroom: dict, prefix: str) -> str:
               {esc(showroom["street"])}<br>
               {esc(showroom["city"])}, {esc(showroom["region"])} {esc(showroom["postal"])}
             </address>
-            <p class="hours">{esc(showroom["hours"])}<br>Sunday closed. Meetings by appointment.</p>
+            <p class="hours" data-showroom-hours="{showroom['key']}">{esc(showroom["hours"])}<br>Sunday closed. Meetings by appointment.</p>
             <a class="phone" href="tel:{showroom["phone_tel"]}">{esc(showroom["phone_display"])}</a>
             <a class="directions" href="{esc(showroom["maps"])}" target="_blank" rel="noopener noreferrer">Directions<span class="sr-only"> to the {esc(showroom["short"])} showroom (opens in a new tab)</span></a>
             <a class="btn" href="{showroom["booking"]}" data-book="{showroom["key"]}" target="_blank" rel="noopener noreferrer">Schedule with {esc(showroom["director"].split()[0])}</a>
@@ -418,7 +418,7 @@ def visit_html(showroom: dict, prefix: str) -> str:
               {esc(other["street"])}<br>
               {esc(other["city"])}, {esc(other["region"])} {esc(other["postal"])}
             </address>
-            <p class="hours">{esc(other["hours"])}<br>Sunday closed. Meetings by appointment.</p>
+            <p class="hours" data-showroom-hours="{other['key']}">{esc(other["hours"])}<br>Sunday closed. Meetings by appointment.</p>
             <a class="phone" href="tel:{other["phone_tel"]}">{esc(other["phone_display"])}</a>
             <a class="btn" href="{other["page"]}">Visit the {esc(other["short"])} page</a>
           </article>
@@ -641,6 +641,7 @@ def render_page(page: dict) -> str:
   </style>
   <link rel="stylesheet" href="{prefix}css/styles.css?v={CACHE}">
   <script src="{prefix}js/holiday.js?v={CACHE}"></script>
+  <script src="{prefix}js/store-hours.js?v={CACHE}"></script>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
 {json_ld}
@@ -715,7 +716,7 @@ def hub_visit() -> str:
             <h3>MillerBilt Landrum</h3>
             <p class="place">Inside Foothills Amish Furniture</p>
             <address>106 E. Rutherford St<br>Landrum, SC 29356</address>
-            <p class="hours">Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed. Meetings by appointment.</p>
+            <p class="hours" data-showroom-hours="landrum">Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed. Meetings by appointment.</p>
             <a class="phone" href="tel:+18644571164">(864) 457-1164</a>
             <a class="btn" href="{LANDRUM["booking"]}" data-book="landrum" target="_blank" rel="noopener noreferrer">Schedule in Landrum</a>
           </article>
@@ -723,7 +724,7 @@ def hub_visit() -> str:
             <h3>MillerBilt Charleston</h3>
             <p class="place">Located independently inside Charleston Amish Furniture</p>
             <address>1750 Sam Rittenberg Blvd<br>Charleston, SC 29407</address>
-            <p class="hours">Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed. Meetings by appointment.</p>
+            <p class="hours" data-showroom-hours="charleston">Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed. Meetings by appointment.</p>
             <a class="phone" href="tel:+18433714636">(843) 371-4636</a>
             <a class="btn" href="{CHARLESTON["booking"]}" data-book="charleston" target="_blank" rel="noopener noreferrer">Schedule in Charleston</a>
           </article>
