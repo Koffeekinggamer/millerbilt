@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -137,6 +138,46 @@ class HolidayPagesTest(unittest.TestCase):
             css,
             r"prefers-reduced-motion:\s*reduce[\s\S]{0,400}\.holiday-lights[\s\S]{0,80}display:\s*none",
         )
+
+    def test_css_makes_holiday_bulbs_vivid_against_the_cream_header(self) -> None:
+        css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+        for color in (
+            "#FFD15C",
+            "#FFBE2E",
+            "#E63946",
+            "#FF4D5A",
+            "#2ECC71",
+            "#1FA958",
+            "#FF9F1C",
+            "#FFF8DC",
+        ):
+            self.assertIn(color, css, f"missing luminous bulb color {color}")
+        self.assertIn("drop-shadow", css)
+        self.assertRegex(css, r"\.holiday-bulb::before")
+        self.assertRegex(css, r"\.holiday-bulb::after")
+        bulb_block = re.search(
+            r"html\.holiday-season \.holiday-bulb \{([^}]+)\}",
+            css,
+        )
+        self.assertIsNotNone(bulb_block, "holiday bulb rule should exist")
+        width = re.search(r"width:\s*(\d+(?:\.\d+)?)px", bulb_block.group(1))
+        height = re.search(r"height:\s*(\d+(?:\.\d+)?)px", bulb_block.group(1))
+        self.assertIsNotNone(width)
+        self.assertIsNotNone(height)
+        self.assertGreaterEqual(float(width.group(1)), 8)
+        self.assertGreaterEqual(float(height.group(1)), 11)
+        twinkle = re.search(
+            r"@keyframes holiday-twinkle \{([\s\S]*?)\n\}",
+            css,
+        )
+        self.assertIsNotNone(twinkle, "twinkle keyframes should exist")
+        brightness_values = [
+            float(value)
+            for value in re.findall(r"brightness\(([0-9.]+)\)", twinkle.group(1))
+        ]
+        self.assertTrue(brightness_values, "twinkle should vary bulb brightness")
+        self.assertGreaterEqual(max(brightness_values) - min(brightness_values), 0.4)
+        self.assertIn("pointer-events: none", css)
 
 
 def dump_dom(url: str) -> str:
