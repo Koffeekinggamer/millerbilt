@@ -74,6 +74,82 @@
     );
   }
 
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function drapedCordPath(count) {
+    var width = 240;
+    var path = "M0 4.2";
+    var i;
+    for (i = 0; i < count; i++) {
+      var mid = ((i + 0.5) / count) * width;
+      var end = ((i + 1) / count) * width;
+      var sag = 12.2 + (i % 3) * 0.85;
+      path += " Q " + mid.toFixed(2) + " " + sag.toFixed(2) + " " + end.toFixed(2) + " 4.2";
+    }
+    return path;
+  }
+
+  function lightsMarkup() {
+    var tones = [
+      "brass",
+      "champagne",
+      "warm",
+      "brass",
+      "amber",
+      "champagne",
+      "warm",
+      "ruby",
+      "brass",
+      "champagne",
+      "emerald",
+      "warm"
+    ];
+    function bulbMarkup(count, extraClass) {
+      var html = "";
+      var i;
+      for (i = 0; i < count; i++) {
+        var left = (((i + 0.5) / count) * 100).toFixed(2);
+        var delay = ((i * 0.41) % 5.2).toFixed(2);
+        var duration = (3.6 + (i % 5) * 0.38).toFixed(2);
+        var hang = 4 + (i % 3);
+        var tone = tones[i % tones.length];
+        html +=
+          '<span class="holiday-bulb holiday-bulb-' +
+          tone +
+          extraClass +
+          '" style="--x:' +
+          left +
+          "%;--delay:" +
+          delay +
+          "s;--dur:" +
+          duration +
+          "s;--hang:" +
+          hang +
+          'px"></span>';
+      }
+      return html;
+    }
+
+    return (
+      '<svg class="holiday-lights-cord" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path class="holiday-lights-cord-wide" d="' +
+      drapedCordPath(24) +
+      '" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<path class="holiday-lights-cord-narrow" d="' +
+      drapedCordPath(12) +
+      '" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' +
+      "</svg>" +
+      bulbMarkup(24, " holiday-bulb-wide") +
+      bulbMarkup(12, " holiday-bulb-narrow")
+    );
+  }
+
   function removeHolidayNodes() {
     document.querySelectorAll("[data-holiday]").forEach(function (node) {
       node.remove();
@@ -116,13 +192,7 @@
       "</div>";
     hero.appendChild(layer);
 
-    var reduce = false;
-    try {
-      reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch (error) {
-      reduce = false;
-    }
-    if (reduce) return;
+    if (prefersReducedMotion()) return;
 
     var snow = document.createElement("div");
     snow.className = "holiday-snowfall";
@@ -165,6 +235,18 @@
     footer.appendChild(mark);
   }
 
+  function mountLights() {
+    if (document.querySelector("[data-holiday='lights']")) return;
+    var bar = document.querySelector("[data-holiday='bar']");
+    if (!bar) return;
+    var lights = document.createElement("div");
+    lights.className = "holiday-lights";
+    lights.setAttribute("data-holiday", "lights");
+    lights.setAttribute("aria-hidden", "true");
+    lights.innerHTML = lightsMarkup();
+    bar.appendChild(lights);
+  }
+
   function tearDown() {
     applyRootState(false);
     removeHolidayNodes();
@@ -195,6 +277,7 @@
     }
     applyRootState(true);
     mountBar();
+    mountLights();
     mountHero();
     mountFooter();
     scheduleExpiry();
