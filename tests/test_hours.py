@@ -216,9 +216,10 @@ class StoreHoursPagesTest(unittest.TestCase):
 
     def test_standard_hours_structure_stays_on_the_homepage(self) -> None:
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Monday to Saturday, 10 a.m. to 5 p.m.", html)
-        self.assertIn("Monday to Saturday, 10 a.m. to 6 p.m.", html)
-        self.assertIn("Sunday closed", html)
+        self.assertIn("Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed.", html)
+        self.assertIn("Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed.", html)
+        self.assertIn("Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed</p>", html)
+        self.assertIn("Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed</p>", html)
 
 
 def dump_dom(url: str) -> str:
@@ -290,14 +291,15 @@ class StoreHoursDomTest(unittest.TestCase):
         html = dump_dom(f"{self.base}/?hoursDate=2027-01-02")
         self.assertNotIn("Holiday hours:", html)
         self.assertNotIn("data-holiday-hours-notice", html)
-        self.assertIn("Monday to Saturday, 10 a.m. to 5 p.m.", html)
-        self.assertIn("Monday to Saturday, 10 a.m. to 6 p.m.", html)
+        self.assertIn("Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed.", html)
+        self.assertIn("Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed.", html)
         self.assertNotRegex(html, r'data-holiday-hours-notice[^>]*>\s*</')
 
     def test_regular_week_keeps_standard_hours_and_holiday_query_still_works(self) -> None:
         html = dump_dom(f"{self.base}/?hoursDate=2026-10-13&holiday=1")
         self.assertNotIn("Holiday hours:", html)
-        self.assertIn("Monday to Saturday, 10 a.m. to 5 p.m.", html)
+        self.assertIn("Monday to Saturday, 10 a.m. to 5 p.m.<br>Sunday closed.", html)
+        self.assertIn("Monday to Saturday, 10 a.m. to 6 p.m.<br>Sunday closed.", html)
         self.assertIn('data-holiday="lights"', html)
         forced_off = dump_dom(f"{self.base}/?hoursDate=2026-12-22&holiday=0")
         self.assertIn(CHRISTMAS_2026_NOTICE, forced_off)
