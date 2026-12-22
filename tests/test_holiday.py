@@ -4,12 +4,19 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import signal
 import subprocess
+import tempfile
+import threading
 import unittest
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HELPER = ROOT / "js" / "holiday.js"
+CHROME = shutil.which("google-chrome") or shutil.which("google-chrome-stable") or shutil.which("chromium")
 PAGES = [
     ROOT / "index.html",
     ROOT / "areas-we-serve" / "index.html",
@@ -116,6 +123,102 @@ class HolidayPagesTest(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: reduce", css)
         self.assertIn(".holiday-snowfall", css)
         self.assertIn("pointer-events: none", css)
+
+    def test_css_styles_the_lights_and_keeps_a_static_glow_when_motion_is_reduced(self) -> None:
+        css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".holiday-lights", css)
+        self.assertIn("holiday-twinkle", css)
+        self.assertIn("html.holiday-season .holiday-lights", css)
+        self.assertRegex(
+            css,
+            r"prefers-reduced-motion:\s*reduce[\s\S]*\.holiday-bulb[\s\S]*animation:\s*none",
+        )
+        self.assertNotRegex(
+            css,
+            r"prefers-reduced-motion:\s*reduce[\s\S]{0,400}\.holiday-lights[\s\S]{0,80}display:\s*none",
+        )
+
+
+def dump_dom(url: str) -> str:
+    if not CHROME:
+        raise unittest.SkipTest("Chrome is required to inspect the mounted holiday lights")
+    profile = tempfile.mkdtemp(prefix="millerbilt-holiday-")
+    command = [
+        CHROME,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-sandbox",
+        f"--user-data-dir={profile}",
+        "--remote-debugging-port=0",
+        "--virtual-time-budget=2500",
+        "--dump-dom",
+        url,
+    ]
+    process = subprocess.Popen(
+        command,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        start_new_session=True,
+    )
+    try:
+        html, _ = process.communicate(timeout=12)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        html, _ = process.communicate()
+    if "<html" not in (html or "").lower():
+        raise AssertionError("Chrome did not dump the holiday page DOM")
+    return html
+
+
+class HolidayLightsDomTest(unittest.TestCase):
+    server: ThreadingHTTPServer
+    thread: threading.Thread
+    base: str
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        class QuietHandler(SimpleHTTPRequestHandler):
+            def log_message(self, format: str, *args: object) -> None:
+                return
+
+        handler = lambda *args, **kwargs: QuietHandler(  # noqa: E731
+            *args, directory=str(ROOT), **kwargs
+        )
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        host, port = cls.server.server_address[:2]
+        cls.base = f"http://{host}:{port}"
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_lights_mount_while_the_holiday_season_is_active(self) -> None:
+        html = dump_dom(f"{self.base}/?holiday=1")
+        self.assertTrue('data-holiday="lights"' in html, "lights should mount while the season is active")
+        self.assertTrue("holiday-bulb" in html, "mounted lights should include mini bulbs")
+        self.assertTrue('data-holiday="bar"' in html, "greeting bar should stay mounted with the lights")
+        self.assertTrue(
+            "Season's Greetings from MillerBilt Cabinetry" in html,
+            "existing holiday greeting should stay intact",
+        )
+
+    def test_lights_are_removed_when_holiday_is_forced_off(self) -> None:
+        html = dump_dom(f"{self.base}/?holiday=0")
+        self.assertFalse('data-holiday="lights"' in html, "lights should leave when holiday is forced off")
+        self.assertFalse("holiday-bulb" in html, "bulbs should leave when holiday is forced off")
+        self.assertFalse('data-holiday="bar"' in html, "greeting bar should leave when holiday is forced off")
+        self.assertFalse("holiday-season" in html, "holiday season class should leave when forced off")
+
+    def test_lights_are_removed_with_the_other_accents_on_teardown(self) -> None:
+        html = dump_dom(f"{self.base}/landrum-sc/?holiday=0")
+        self.assertFalse('data-holiday="lights"' in html, "lights should leave on teardown")
+        self.assertFalse('data-holiday="hero"' in html, "hero accents should leave on teardown")
+        self.assertFalse('data-holiday="snow"' in html, "snowfall should leave on teardown")
+        self.assertFalse('data-holiday="footer"' in html, "footer mark should leave on teardown")
 
 
 if __name__ == "__main__":
