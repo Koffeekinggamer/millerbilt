@@ -180,6 +180,151 @@ class HolidayPagesTest(unittest.TestCase):
         self.assertIn("pointer-events: none", css)
 
 
+LAYOUT_SCRIPT = r"""
+const { spawn } = require("node:child_process");
+const { setTimeout: sleep } = require("node:timers/promises");
+
+const url = process.argv[1];
+const width = Number(process.argv[2]);
+const height = Number(process.argv[3]);
+const port = 9300 + Math.floor(Math.random() * 400);
+const profile = `/tmp/millerbilt-holiday-layout-${process.pid}-${port}`;
+
+const chrome = spawn(
+  process.env.CHROME_BIN || "google-chrome",
+  [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-sandbox",
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${profile}`,
+    "about:blank",
+  ],
+  { stdio: ["ignore", "ignore", "ignore"] }
+);
+
+function cdp(ws) {
+  let nextId = 1;
+  const pending = new Map();
+  ws.addEventListener("message", (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(JSON.stringify(msg.error)));
+      else resolve(msg.result);
+    }
+  });
+  return (method, params = {}, sessionId) =>
+    new Promise((resolve, reject) => {
+      const id = nextId++;
+      pending.set(id, { resolve, reject });
+      const payload = { id, method, params };
+      if (sessionId) payload.sessionId = sessionId;
+      ws.send(JSON.stringify(payload));
+    });
+}
+
+(async () => {
+  try {
+    let version;
+    for (let i = 0; i < 50; i++) {
+      try {
+        const res = await fetch(`http://127.0.0.1:${port}/json/version`);
+        if (res.ok) {
+          version = await res.json();
+          break;
+        }
+      } catch {}
+      await sleep(100);
+    }
+    if (!version) throw new Error("Chrome debugger did not start");
+    const ws = new WebSocket(version.webSocketDebuggerUrl);
+    await new Promise((resolve, reject) => {
+      ws.addEventListener("open", resolve);
+      ws.addEventListener("error", reject);
+    });
+    const send = cdp(ws);
+    const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+    const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+    const session = (method, params) => send(method, params, sessionId);
+    await session("Page.enable");
+    await session("Runtime.enable");
+    await session("Emulation.setDeviceMetricsOverride", {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: width < 760,
+    });
+    await session("Page.navigate", { url });
+    await sleep(900);
+    const measured = await session("Runtime.evaluate", {
+      expression: `(() => {
+        const box = (el) => {
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          if (style.display === "none" || r.width === 0 || r.height === 0) return null;
+          return { top: r.top, left: r.left, right: r.right, bottom: r.bottom };
+        };
+        const bulbs = [...document.querySelectorAll(".holiday-bulb")]
+          .map(box)
+          .filter(Boolean);
+        return {
+          greeting: box(document.querySelector(".holiday-bar p")),
+          brand: box(document.querySelector(".brand")),
+          nav: box(document.querySelector(".site-nav")),
+          menu: box(document.querySelector(".menu-toggle")),
+          bulbs,
+        };
+      })()`,
+      returnByValue: true,
+    });
+    process.stdout.write(JSON.stringify(measured.result.value));
+    ws.close();
+  } finally {
+    chrome.kill("SIGKILL");
+  }
+})().catch((error) => {
+  console.error(error);
+  chrome.kill("SIGKILL");
+  process.exit(1);
+});
+"""
+
+GLOW_PAD = 26
+
+
+def rects_overlap(a: dict, b: dict, pad: float = 0) -> bool:
+    return not (
+        a["right"] + pad <= b["left"]
+        or a["left"] - pad >= b["right"]
+        or a["bottom"] + pad <= b["top"]
+        or a["top"] - pad >= b["bottom"]
+    )
+
+
+def measure_holiday_layout(url: str, width: int, height: int) -> dict:
+    if not CHROME:
+        raise unittest.SkipTest("Chrome is required to inspect holiday light layout")
+    if not shutil.which("node"):
+        raise unittest.SkipTest("Node is required to inspect holiday light layout")
+    env = os.environ.copy()
+    env["CHROME_BIN"] = CHROME
+    completed = subprocess.run(
+        ["node", "-e", LAYOUT_SCRIPT, url, str(width), str(height)],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+        env=env,
+        timeout=20,
+    )
+    if completed.returncode != 0:
+        raise AssertionError(completed.stderr or completed.stdout or "layout measure failed")
+    return json.loads(completed.stdout)
+
+
 def dump_dom(url: str) -> str:
     if not CHROME:
         raise unittest.SkipTest("Chrome is required to inspect the mounted holiday lights")
@@ -260,6 +405,39 @@ class HolidayLightsDomTest(unittest.TestCase):
         self.assertFalse('data-holiday="hero"' in html, "hero accents should leave on teardown")
         self.assertFalse('data-holiday="snow"' in html, "snowfall should leave on teardown")
         self.assertFalse('data-holiday="footer"' in html, "footer mark should leave on teardown")
+
+    def test_lights_clear_the_greeting_logo_and_nav_at_desktop_and_mobile(self) -> None:
+        for width, height in ((1440, 900), (390, 844)):
+            layout = measure_holiday_layout(f"{self.base}/?holiday=1", width, height)
+            greeting = layout["greeting"]
+            brand = layout["brand"]
+            bulbs = layout["bulbs"]
+            self.assertIsNotNone(greeting, f"{width}px greeting should be visible")
+            self.assertIsNotNone(brand, f"{width}px logo should be visible")
+            self.assertGreaterEqual(len(bulbs), 12, f"{width}px should mount holiday bulbs")
+            for bulb in bulbs:
+                self.assertFalse(
+                    rects_overlap(bulb, greeting),
+                    f"{width}px bulb overlaps the holiday greeting",
+                )
+                self.assertFalse(
+                    rects_overlap(bulb, greeting, GLOW_PAD),
+                    f"{width}px bulb glow washes the holiday greeting",
+                )
+                self.assertFalse(
+                    rects_overlap(bulb, brand, GLOW_PAD),
+                    f"{width}px bulb glow washes the logo",
+                )
+                if layout["nav"]:
+                    self.assertFalse(
+                        rects_overlap(bulb, layout["nav"], GLOW_PAD),
+                        f"{width}px bulb glow washes the nav",
+                    )
+                if layout["menu"]:
+                    self.assertFalse(
+                        rects_overlap(bulb, layout["menu"], GLOW_PAD),
+                        f"{width}px bulb glow washes the menu button",
+                    )
 
 
 if __name__ == "__main__":
