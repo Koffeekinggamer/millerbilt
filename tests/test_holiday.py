@@ -275,6 +275,7 @@ function cdp(ws) {
           brand: box(document.querySelector(".brand")),
           nav: box(document.querySelector(".site-nav")),
           menu: box(document.querySelector(".menu-toggle")),
+          bar: box(document.querySelector(".holiday-bar")),
           bulbs,
         };
       })()`,
@@ -292,7 +293,8 @@ function cdp(ws) {
 });
 """
 
-GLOW_PAD = 26
+GLOW_PAD = 16
+MAX_BAR_HEIGHT = {1440: 96, 390: 104}
 
 
 def rects_overlap(a: dict, b: dict, pad: float = 0) -> bool:
@@ -411,9 +413,16 @@ class HolidayLightsDomTest(unittest.TestCase):
             layout = measure_holiday_layout(f"{self.base}/?holiday=1", width, height)
             greeting = layout["greeting"]
             brand = layout["brand"]
+            bar = layout["bar"]
             bulbs = layout["bulbs"]
             self.assertIsNotNone(greeting, f"{width}px greeting should be visible")
             self.assertIsNotNone(brand, f"{width}px logo should be visible")
+            self.assertIsNotNone(bar, f"{width}px holiday bar should be visible")
+            self.assertLessEqual(
+                bar["bottom"] - bar["top"],
+                MAX_BAR_HEIGHT[width],
+                f"{width}px holiday bar should stay compact",
+            )
             self.assertGreaterEqual(len(bulbs), 12, f"{width}px should mount holiday bulbs")
             for bulb in bulbs:
                 self.assertFalse(
@@ -438,6 +447,11 @@ class HolidayLightsDomTest(unittest.TestCase):
                         rects_overlap(bulb, layout["menu"], GLOW_PAD),
                         f"{width}px bulb glow washes the menu button",
                     )
+                self.assertLessEqual(
+                    bulb["bottom"] + GLOW_PAD,
+                    bar["bottom"] + 1,
+                    f"{width}px bulb glow should stay inside the holiday bar",
+                )
 
 
 if __name__ == "__main__":

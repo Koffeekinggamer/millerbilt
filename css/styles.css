@@ -1770,12 +1770,12 @@ html.holiday-season .holiday-bar {
   justify-content: center;
   gap: 0.7rem;
   min-height: 2.2rem;
-  padding: 0.5rem var(--gutter) 6.05rem;
+  padding: 0.5rem var(--gutter) 3.55rem;
   background: #24352c;
   color: #f3eee4;
   border-bottom: 1px solid rgba(196, 164, 106, 0.42);
   position: relative;
-  overflow: visible;
+  overflow: hidden;
   z-index: 41;
 }
 
@@ -1814,7 +1814,7 @@ html.holiday-season .holiday-lights {
   left: 0;
   right: 0;
   top: auto;
-  bottom: 1.7rem;
+  bottom: 0.72rem;
   height: 1.7rem;
   pointer-events: none;
   z-index: 42;
@@ -2045,7 +2045,7 @@ html.holiday-season .site-footer > :not(.holiday-footer-mark):not(.drift) {
   html.holiday-season .holiday-bar {
     gap: 0.45rem;
     min-height: 2rem;
-    padding: 0.42rem var(--gutter) 6.05rem;
+    padding: 0.42rem var(--gutter) 3.4rem;
   }
 
   html.holiday-season .holiday-bar p {
@@ -2060,7 +2060,7 @@ html.holiday-season .site-footer > :not(.holiday-footer-mark):not(.drift) {
 
   html.holiday-season .holiday-lights {
     top: auto;
-    bottom: 1.6rem;
+    bottom: 0.62rem;
     height: 1.5rem;
   }
 
